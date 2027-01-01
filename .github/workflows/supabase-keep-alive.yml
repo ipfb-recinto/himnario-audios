@@ -1,0 +1,15 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '0 12 */3 * *' # cada 3 días a las 12:00 UTC
+  workflow_dispatch: # permite probarlo manualmente
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS "https://myegsgchezsrruyralkl.supabase.co/rest/v1/himnos_catalogo?select=id&limit=1" \
+            -H "apikey: sb_publishable__ddq3ICjKcRsHnmvuhwF1w_NsU0_Xop"
